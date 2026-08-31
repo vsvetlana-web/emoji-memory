@@ -1,5 +1,44 @@
-# Vue 3 + TypeScript + Vite
+# 🎴 Мемори с эмодзи-темами
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Классическая игра "найди пару" — переворачивай карточки, запоминай позиции,
+собирай все 8 пар за минимум ходов. Четыре тематических набора эмодзи на выбор.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+**Демо:** https://vsvetlana-web.github.io/emoji-memory/
+
+## Как играть
+
+Сетка 4×4 карточек рубашкой вверх. Клик переворачивает карточку — если открыты
+две и они совпадают, остаются открытыми; если нет — переворачиваются обратно
+через секунду. Счётчик ходов считает каждую попытку сравнения, не каждый клик.
+
+## Темы
+
+- 🍕 Еда
+- 🐶 Животные
+- 🚀 Космос
+- ⚽️ Спорт
+
+Смена темы перемешивает карточки заново и обнуляет счётчик.
+
+## Технически
+
+Vite + Vue 3 + TypeScript, без внешних зависимостей и API — вся логика
+(перемешивание, сравнение карточек, состояние игры) на клиенте.
+Осознанный выбор: раз игра не требует данных извне, не усложняем
+архитектуру бэкендом там, где он не нужен.
+
+## Как собиралось
+
+Каркас и игровая логика — Claude Code (VS Code extension), с моей стороны —
+формулировка правил игры, тестирование edge-кейсов (нельзя открыть третью
+карточку, пока первые две не проверены) и итерация над анимацией переворота.
+Заняло около 30 мин.
+
+## Локальный запуск
+
+\`\`\`
+git clone https://github.com/vsvetlana-web/emoji-memory.git
+cd emoji-memory
+npm install
+npm run dev
+\`\`\`
