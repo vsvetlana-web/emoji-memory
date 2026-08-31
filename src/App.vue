@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import MemoryCard from './components/MemoryCard.vue'
-import { useMemoryGame } from './useMemoryGame'
+import MemoryCard from "./components/MemoryCard.vue";
+import { useMemoryGame } from "./useMemoryGame";
 
 const { themes, activeTheme, cards, moves, won, flip, reset, setTheme } =
-  useMemoryGame()
+  useMemoryGame();
 </script>
 
 <template>
   <main class="game">
     <header class="game__header">
-      <h1>Мемори</h1>
+      <h1>Запомни эмодзи</h1>
       <p class="game__moves">Ходы: {{ moves }}</p>
     </header>
 
@@ -37,8 +37,12 @@ const { themes, activeTheme, cards, moves, won, flip, reset, setTheme } =
 
     <div v-if="won" class="win" role="alertdialog" aria-labelledby="win-title">
       <div class="win__box">
-        <p id="win-title" class="win__text">Ты справилась за {{ moves }} ходов!</p>
-        <button type="button" class="win__btn" @click="reset">Играть снова</button>
+        <p id="win-title" class="win__text">
+          Ты справилась за {{ moves }} ходов!
+        </p>
+        <button type="button" class="win__btn" @click="reset">
+          Играть снова
+        </button>
       </div>
     </div>
   </main>
@@ -91,7 +95,9 @@ const { themes, activeTheme, cards, moves, won, flip, reset, setTheme } =
   font: inherit;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .themes__btn:hover {
